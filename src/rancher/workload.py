@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Rancher API
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Rancher API.
 #
@@ -22,22 +22,14 @@
 __author__ = "João Magalhães <joamag@hive.pt>"
 """ The author(s) of the module """
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
 """ The license for the module """
 
 import datetime
+
 
 class WorkloadAPI(object):
     """
@@ -64,17 +56,18 @@ class WorkloadAPI(object):
 
     def get_workload_safe(self, project, id):
         contents = self.list_workloads_name(project, id)
-        if contents: return contents[0]
+        if contents:
+            return contents[0]
         return self.get_workload(project, id)
 
-    def update_workload(self, project, id, payload = {}):
+    def update_workload(self, project, id, payload={}):
         url = self.base_url + "projects/%s/workloads/%s" % (project, id)
-        contents = self.put(url, data_j = payload)
+        contents = self.put(url, data_j=payload)
         return contents
 
     def upgrade_workload(self, project, id):
         workload = self.get_workload(project, id)
         current_date = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H-%M-%SZ")
         workload["annotations"]["cattle.io/timestamp"] = current_date
-        self.update_workload(project, id, payload = workload)
+        self.update_workload(project, id, payload=workload)
         return workload

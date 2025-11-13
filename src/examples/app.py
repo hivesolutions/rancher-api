@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # Hive Rancher API
-# Copyright (c) 2008-2020 Hive Solutions Lda.
+# Copyright (c) 2008-2025 Hive Solutions Lda.
 #
 # This file is part of Hive Rancher API.
 #
@@ -19,16 +19,7 @@
 # You should have received a copy of the Apache License along with
 # Hive Rancher API. If not, see <http://www.apache.org/licenses/>.
 
-__version__ = "1.0.0"
-""" The version of the module """
-
-__revision__ = "$LastChangedRevision$"
-""" The revision number of the module """
-
-__date__ = "$LastChangedDate$"
-""" The last change date of the module """
-
-__copyright__ = "Copyright (c) 2008-2020 Hive Solutions Lda."
+__copyright__ = "Copyright (c) 2008-2025 Hive Solutions Lda."
 """ The copyright for the module """
 
 __license__ = "Apache License, Version 2.0"
@@ -38,14 +29,11 @@ import appier
 
 from . import base
 
+
 class RancherApp(appier.WebApp):
 
     def __init__(self, *args, **kwargs):
-        appier.WebApp.__init__(
-            self,
-            name = "rancher",
-            *args, **kwargs
-        )
+        appier.WebApp.__init__(self, name="rancher", *args, **kwargs)
 
     @appier.route("/", "GET")
     def index(self):
@@ -85,7 +73,9 @@ class RancherApp(appier.WebApp):
         workloads = api.list_workloads(project)
         return workloads
 
-    @appier.route("/clusters/<str:cluster>/projects/<str:project>/workloads/<str:id>", "GET")
+    @appier.route(
+        "/clusters/<str:cluster>/projects/<str:project>/workloads/<str:id>", "GET"
+    )
     def workload_safe(self, cluster, project, id):
         api = self.get_api()
         cluster = api.get_cluster_safe(cluster)["id"]
@@ -93,7 +83,10 @@ class RancherApp(appier.WebApp):
         workload = api.get_workload_safe(project, id)
         return workload
 
-    @appier.route("/clusters/<str:cluster>/projects/<str:project>/workloads/<str:id>/upgrade", "GET")
+    @appier.route(
+        "/clusters/<str:cluster>/projects/<str:project>/workloads/<str:id>/upgrade",
+        "GET",
+    )
     def upgrade_workload(self, cluster, project, id):
         api = self.get_api()
         cluster = api.get_cluster_safe(cluster)["id"]
@@ -159,6 +152,7 @@ class RancherApp(appier.WebApp):
     def get_api(self):
         api = base.get_api()
         return api
+
 
 if __name__ == "__main__":
     app = RancherApp()
