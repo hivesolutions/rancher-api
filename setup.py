@@ -39,6 +39,7 @@ setuptools.setup(
     url="http://rancher-api.hive.pt",
     zip_safe=False,
     packages=["rancher"],
+    test_suite="rancher.test",
     package_dir={"": os.path.normpath("src")},
     install_requires=["appier"],
     classifiers=[
